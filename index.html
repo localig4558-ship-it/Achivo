@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achivo X </title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff4fa3">
+<style>
+
+/* ===== BACKGROUND ===== */
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(-45deg,#ffd6ec,#cde7ff,#fbc2eb,#a6c1ee);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+}
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* ===== LOGIN ===== */
+.center{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.login-card{
+background:rgba(255,255,255,0.7);
+padding:30px;
+border-radius:20px;
+width:300px;
+text-align:center;
+}
+
+.login-card input{
+width:90%;
+padding:8px;
+margin:5px;
+border-radius:20px;
+border:none;
+}
+
+.login-card button{
+padding:8px 18px;
+border:none;
+border-radius:25px;
+margin:5px;
+background:linear-gradient(90deg,#ff4fa3,#d6b3ff);
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.password-wrapper{
+position:relative;
+}
+.eye{
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+}
+
+.forgot{
+font-size:13px;
+cursor:pointer;
+}
+
+/* ===== APP ===== */
+#dashboard{display:none;}
+
+.app{height:100vh;display:flex;flex-direction:column;}
+.header{
+padding:15px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+background:rgba(255,255,255,0.6);
+}
+
+.logout-btn{
+float:right;
+background:#ff4d4d;
+}
+
+.screen{flex:1;display:none;padding:20px;overflow-y:auto;}
+.active{display:block;}
+
+button{
+padding:8px 18px;
+border:none;
+border-radius:25px;
+margin:5px;
+background:linear-gradient(90deg,#ff4fa3,#d6b3ff);
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+input{
+padding:8px;
+border-radius:20px;
+border:none;
+margin:5px;
+}
+
+.progress{
+width:220px;height:220px;border-radius:50%;
+margin:20px auto;display:flex;align-items:center;justify-content:center;
+background:conic-gradient(#ff4fa3 0deg,#eee 0deg);
+transition:0.3s;
+box-shadow:0 15px 40px rgba(255,79,163,0.3);
+}
+
+.inner{
+width:160px;height:160px;background:white;border-radius:50%;
+display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+
+#brain{font-size:55px;animation:pulse 2s infinite;}
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+#percent{font-size:20px;font-weight:bold;color:#ff4fa3;}
+#timer{text-align:center;font-size:28px;font-weight:bold;}
+
+.bar{
+height:12px;background:#eee;border-radius:20px;
+margin-top:5px;overflow:hidden;
+}
+.fill{
+height:100%;background:linear-gradient(90deg,#ff4fa3,#d6b3ff);
+width:0%;transition:0.3s;
+}
+
+.card{
+background:white;padding:12px;margin:10px 0;
+border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.nav{
+display:flex;background:rgba(255,255,255,0.7);
+}
+.nav div{
+flex:1;text-align:center;padding:12px;font-weight:bold;cursor:pointer;
+}
+.activeNav{color:#ff4fa3;}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== LOGIN SECTION ===== -->
+<div class="center" id="loginSection">
+<div class="login-card">
+<h2>Achivo 🚀</h2>
+
+<input type="email" id="email" placeholder="Email">
+
+<div class="password-wrapper">
+<input type="password" id="password" placeholder="Password">
+<span class="eye" onclick="togglePassword()">👁</span>
+</div>
+
+<div class="forgot" onclick="forgotPassword()">Forgot Password?</div>
+
+<button onclick="login()">Login</button>
+<button onclick="signup()">Signup</button>
+</div>
+</div>
+
+<!-- ===== ORIGINAL APP ===== -->
+<div id="dashboard">
+
+<div class="app">
+<div class="header">
+🧠 Achivo X
+<button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<!-- HOME -->
+<div class="screen active" id="home">
+
+<div style="text-align:center;">
+<input type="number" id="minInput" placeholder="Focus Min">
+<input type="text" id="tagInput" placeholder="Tag">
+<button onclick="setTimer()">Set</button>
+</div>
+
+<div class="progress" id="progress">
+<div class="inner">
+<div id="brain">🧠</div>
+<div id="percent">0%</div>
+</div>
+</div>
+
+<div id="timer">00:00</div>
+
+<div style="text-align:center;">
+<button onclick="start()">Start</button>
+<button onclick="pause()">Pause</button>
+<button onclick="reset()">Reset</button>
+</div>
+
+<hr>
+
+<h4>🎯 Daily Goal</h4>
+<input type="number" id="goalInput" placeholder="Set Daily Goal (min)">
+<button onclick="setGoal()">Set Goal</button>
+
+<div style="margin-top:10px;">
+<b id="goalText"></b>
+<div class="bar"><div class="fill" id="goalFill"></div></div>
+<div id="todayText"></div>
+<div id="insight"></div>
+</div>
+
+</div>
+
+<!-- HISTORY -->
+<div class="screen" id="history">
+
+<h3>📊 Analytics Overview</h3>
+
+<div class="card">
+Total Focus Time: <b id="totalTime">0</b> min<br>
+Total Sessions: <b id="totalSessions">0</b>
+</div>
+
+<div class="card">
+<b>Tag Summary</b>
+<div id="tagSummary"></div>
+</div>
+
+<div class="card">
+<b>Last 7 Days</b>
+<div id="weeklySummary"></div>
+</div>
+
+<div class="card">
+<b>Session History</b>
+<div id="historyList"></div>
+</div>
+
+</div>
+
+<div class="nav">
+<div id="navHome" class="activeNav" onclick="show('home')">Home</div>
+<div id="navHistory" onclick="show('history')">History</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===== FIREBASE AUTH ===== -->
+<script type="module">
+import { initializeApp } from 
+"https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+import { 
+getAuth,
+signInWithEmailAndPassword,
+createUserWithEmailAndPassword,
+sendPasswordResetEmail,
+signOut,
+onAuthStateChanged
+} from 
+"https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyDZM3WFzkIY_qgX1d2Kj5BpBlF4q2HoVHE",
+authDomain:"achivo-a44d8.firebaseapp.com",
+projectId:"achivo-a44d8",
+storageBucket:"achivo-a44d8.firebasestorage.app",
+messagingSenderId:"336715664835",
+appId:"1:336715664835:web:31f7681960393cbc04c176"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+
+onAuthStateChanged(auth,(user)=>{
+if(user){
+loginSection.style.display="none";
+dashboard.style.display="block";
+}else{
+loginSection.style.display="flex";
+dashboard.style.display="none";
+}
+});
+
+window.login=function(){
+signInWithEmailAndPassword(auth,email.value,password.value)
+.catch(err=>alert(err.message));
+};
+window.signup=function(){
+createUserWithEmailAndPassword(auth,email.value,password.value)
+.catch(err=>alert(err.message));
+};
+window.forgotPassword=function(){
+if(!email.value){alert("Enter email first");return;}
+sendPasswordResetEmail(auth,email.value)
+.then(()=>alert("Reset link sent"))
+.catch(err=>alert(err.message));
+};
+window.logout=function(){signOut(auth);};
+window.togglePassword=function(){
+password.type=password.type==="password"?"text":"password";
+};
+</script>
+
+<!-- ===== ORIGINAL APP SCRIPT ===== -->
+<script>
+
+/* Original Achivo X JS (exact same) */
+
+let total=0,time=0,interval,running=false,currentTag="";
+let historyData=JSON.parse(localStorage.getItem("history"))||[];
+let todayMin=parseInt(localStorage.getItem("todayMin"))||0;
+let dailyGoal=parseInt(localStorage.getItem("dailyGoal"))||60;
+
+updateUI();
+updateAnalytics();
+
+function show(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+navHome.classList.remove("activeNav");
+navHistory.classList.remove("activeNav");
+if(id==="home") navHome.classList.add("activeNav");
+else navHistory.classList.add("activeNav");
+updateAnalytics();
+}
+
+function setTimer(){
+let m=parseInt(minInput.value);
+currentTag=tagInput.value||"No Tag";
+if(m>0){total=m*60;time=total;updateDisplay();}
+}
+
+function start(){
+if(running||time<=0)return;
+running=true;
+interval=setInterval(()=>{
+if(time>0){time--;updateDisplay();}
+else{clearInterval(interval);running=false;complete();}
+},1000);
+}
+
+function pause(){clearInterval(interval);running=false;}
+function reset(){clearInterval(interval);running=false;time=total;updateDisplay();}
+
+function complete(){
+let mins=Math.floor(total/60);
+todayMin+=mins;
+localStorage.setItem("todayMin",todayMin);
+
+historyData.push({
+tag:currentTag,
+minutes:mins,
+date:new Date().toLocaleString(),
+day:new Date().toDateString()
+});
+localStorage.setItem("history",JSON.stringify(historyData));
+
+updateUI();
+updateAnalytics();
+
+if(todayMin>=dailyGoal){
+insight.innerText="🔥 Goal Completed!";
+}
+}
+
+function setGoal(){
+let g=parseInt(goalInput.value);
+if(g>0){
+dailyGoal=g;
+localStorage.setItem("dailyGoal",dailyGoal);
+updateUI();
+}
+}
+
+function updateDisplay(){
+let m=Math.floor(time/60),s=time%60;
+timer.innerText=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+if(total>0){
+let percentVal=Math.floor((1-time/total)*100);
+percent.innerText=percentVal+"%";
+let deg=(1-time/total)*360;
+progress.style.background=`conic-gradient(#ff4fa3 ${deg}deg,#eee ${deg}deg)`;
+}
+}
+
+function updateUI(){
+goalText.innerText="Daily Goal: "+dailyGoal+" min";
+todayText.innerText=todayMin+" min today";
+let goalPercent=Math.min((todayMin/dailyGoal)*100,100);
+goalFill.style.width=goalPercent+"%";
+if(todayMin<dailyGoal){
+insight.innerText="Keep building focus power!";
+}
+}
+
+function updateAnalytics(){
+let totalMin=0;
+let tagTotals={};
+let weeklyTotals={};
+
+historyData.forEach(item=>{
+totalMin+=item.minutes;
+tagTotals[item.tag]=(tagTotals[item.tag]||0)+item.minutes;
+weeklyTotals[item.day]=(weeklyTotals[item.day]||0)+item.minutes;
+});
+
+totalTime.innerText=totalMin;
+totalSessions.innerText=historyData.length;
+
+tagSummary.innerHTML="";
+for(let tag in tagTotals){
+tagSummary.innerHTML+=`${tag}: ${tagTotals[tag]} min<br>`;
+}
+
+weeklySummary.innerHTML="";
+let last7=Object.keys(weeklyTotals).slice(-7);
+last7.forEach(day=>{
+weeklySummary.innerHTML+=`
+${day} - ${weeklyTotals[day]} min
+<div class="bar"><div class="fill" style="width:${weeklyTotals[day]*5}%"></div></div>
+<br>`;
+});
+
+historyList.innerHTML="";
+historyData.slice().reverse().forEach(item=>{
+historyList.innerHTML+=`
+<b>${item.tag}</b> - ${item.minutes} min<br>
+<small>${item.date}</small>
+<hr>`;
+});
+}
+
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+</body>
+</html>
